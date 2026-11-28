@@ -27,43 +27,44 @@ const uiDisplay = League_Spartan({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://portfolio-chi-self-31.vercel.app"),
-  title: "Rajat Sharma | Co-Founder @ Pradite & Full-Stack Systems Engineer",
+  title: "Rajat Sharma | Python & AI Systems Engineer · Co-Founder @ Pradite",
   description:
-    "Interactive VS Code developer operating system of Rajat Sharma — Co-Founder @ Pradite, full-stack systems engineer, 160+ algorithmic problems solved, and creator of Ghost AI & NotebookLM-lite.",
+    "Interactive VS Code developer operating system of Rajat Sharma — Python & AI Systems Engineer, Co-Founder @ Pradite, creator of Hybrid GraphRAG, NotebookLM-lite, Ghost AI & DSA Tracker Pro.",
   keywords: [
     "Rajat Sharma",
     "Pradite",
+    "Python Developer",
+    "AI Engineer",
+    "AI Systems Engineer",
     "Full Stack Developer",
-    "Systems Engineer",
-    "Ghost AI",
+    "Hybrid GraphRAG",
     "NotebookLM-lite",
-    "DSA Tracker",
-    "LeetCode 160+",
-    "DSA 160+",
+    "Ghost AI",
+    "DSA Tracker Pro",
+    "FastAPI",
+    "Neo4j",
     "Kanpur Institute of Technology",
     "Next.js 16",
     "React 19",
-    "WebAssembly",
-    "FastAPI",
     "VS Code Portfolio",
   ],
   icons: {
-    icon: "/file.svg",
-    apple: "/file.svg",
+    icon: "/icon.svg",
+    apple: "/icon.svg",
   },
   openGraph: {
-    title: "Rajat Sharma | Co-Founder @ Pradite & Systems Engineer",
+    title: "Rajat Sharma | Python & AI Systems Engineer · Co-Founder @ Pradite",
     description:
-      "Interactive VS Code portfolio: explore Rajat's flagship ventures, local-first AI systems, 160+ LeetCode & DSA pulse, and terminal CLI.",
+      "Interactive VS Code portfolio: explore Hybrid GraphRAG, NotebookLM-lite, Pradite, Ghost AI, 160+ LeetCode & DSA pulse, and terminal CLI.",
     type: "website",
     siteName: "Rajat Sharma Portfolio",
     url: "https://portfolio-chi-self-31.vercel.app",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Rajat Sharma | Co-Founder @ Pradite & Systems Engineer",
+    title: "Rajat Sharma | Python & AI Systems Engineer · Co-Founder @ Pradite",
     description:
-      "Interactive VS Code developer operating system of Rajat Sharma — Co-Founder @ Pradite, full-stack systems engineer, and creator of Ghost AI & NotebookLM-lite.",
+      "Interactive VS Code developer OS of Rajat Sharma — Python & AI Systems Engineer, Co-Founder @ Pradite, creator of Hybrid GraphRAG & NotebookLM-lite.",
   },
 };
 
@@ -76,12 +77,12 @@ export default function RootLayout({
     "@context": "https://schema.org",
     "@type": "Person",
     name: "Rajat Sharma",
-    url: "https://rajat-portfolio.vercel.app",
-    image: "https://rajat-portfolio.vercel.app/opengraph-image",
-    jobTitle: "Full Stack Developer",
+    url: "https://portfolio-chi-self-31.vercel.app",
+    image: "https://portfolio-chi-self-31.vercel.app/opengraph-image",
+    jobTitle: "Python & AI Systems Engineer",
     worksFor: {
       "@type": "Organization",
-      name: "Personal Projects",
+      name: "Pradite",
     },
     alumniOf: {
       "@type": "EducationalOrganization",
@@ -93,12 +94,15 @@ export default function RootLayout({
       "https://leetcode.com/u/RajatSharma404/",
     ],
     knowsAbout: [
+      "Python",
+      "FastAPI",
+      "GraphRAG",
+      "RAG & Information Retrieval",
       "Full Stack Development",
       "React",
       "Next.js",
       "TypeScript",
       "Node.js",
-      "AI/ML",
       "DSA",
     ],
   };
@@ -107,6 +111,7 @@ export default function RootLayout({
     <html
       lang="en"
       className={`${uiSans.variable} ${uiMono.variable} ${uiDisplay.variable}`}
+      suppressHydrationWarning
     >
       <head>
         <script

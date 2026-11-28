@@ -14,7 +14,7 @@ export function MenuBar() {
   return (
     <nav
       ref={menuRef as React.RefObject<HTMLElement | null>}
-      className="relative z-40 flex items-center gap-1 bg-(--menubar) px-3 py-0.5 text-xs select-none border-b border-black/20 overflow-visible"
+      className="relative z-40 flex items-center gap-1 bg-(--menubar) px-3 py-0.5 text-xs select-none border-b border-black/20 overflow-x-auto md:overflow-visible scroll-thin whitespace-nowrap"
       aria-label="Window Menu"
     >
       {topMenus.map((menu) => {
@@ -53,7 +53,7 @@ export function MenuBar() {
                     )}
                     <button
                       type="button"
-                      className="flex w-full items-center justify-between px-3 py-1.5 text-left text-[#cccccc] hover:bg-[#007acc] hover:text-white transition-colors cursor-pointer"
+                      className="flex w-full items-center justify-between px-3 py-1.5 text-left text-[#cccccc] hover:bg-(--accent) hover:text-[#0e0e11] transition-colors cursor-pointer"
                       onClick={() => executeMenuAction(item.action)}
                     >
                       <span>{item.label}</span>

@@ -12,11 +12,11 @@ export default function OpenGraphImage() {
   return new ImageResponse(
     <SocialPreview
       title="Rajat Sharma"
-      subtitle="Full Stack Developer | AI/ML Learner | DSA Enthusiast"
-      detail="Interactive VS Code-inspired portfolio with projects, skills, terminal interactions, and direct contact paths."
-      footer="rajat-portfolio.vercel.app"
-      accent="#22d3ee"
-      glow="rgba(34, 211, 238, 0.22)"
+      subtitle="Python & AI Systems Engineer · Co-Founder @ Pradite"
+      detail="Interactive VS Code workspace featuring Hybrid GraphRAG, NotebookLM-lite, Ghost AI, and full-stack systems engineering."
+      footer="portfolio-chi-self-31.vercel.app"
+      accent="#e5a93c"
+      glow="rgba(229, 169, 60, 0.2)"
     />,
     size,
   );

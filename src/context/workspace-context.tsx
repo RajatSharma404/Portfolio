@@ -98,8 +98,8 @@ export const files: FileNode[] = [
 ];
 
 export const themes: { value: ThemeName; label: string; dot: string }[] = [
+  { value: "darkplus", label: "Dark+ Carbon", dot: "#e5a93c" },
   { value: "dracula", label: "Dracula", dot: "#bd93f9" },
-  { value: "darkplus", label: "Dark+", dot: "#007acc" },
   { value: "monokai", label: "Monokai", dot: "#fd971f" },
   { value: "onedark", label: "One Dark Pro", dot: "#61afef" },
   { value: "solarized", label: "Solarized", dot: "#2aa198" },
@@ -308,6 +308,8 @@ interface WorkspaceContextType {
   viewMode: ViewMode;
   setViewMode: (mode: ViewMode) => void;
   toggleViewMode: () => void;
+  bootNonce: number;
+  replayBootSequence: () => void;
   soundEnabled: boolean;
   setSoundEnabled: React.Dispatch<React.SetStateAction<boolean>>;
   toggleSound: () => void;
@@ -332,7 +334,7 @@ export function useWorkspace() {
 }
 
 export function WorkspaceProvider({ children }: { children: ReactNode }) {
-  const [theme, setTheme] = useState<ThemeName>("dracula");
+  const [theme, setTheme] = useState<ThemeName>("darkplus");
   const [activeFile, setActiveFile] = useState("home");
   const [openTabs, setOpenTabs] = useState<string[]>(["home"]);
   const [sidebarOpen, setSidebarOpen] = useState(true);
@@ -414,6 +416,11 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
   const [contactFeedback, setContactFeedback] = useState<string | null>(null);
 
   const [viewMode, setViewMode] = useState<ViewMode>("preview");
+  const [bootNonce, setBootNonce] = useState(0);
+
+  const replayBootSequence = useCallback(() => {
+    setBootNonce((prev) => prev + 1);
+  }, []);
 
   const toggleViewMode = useCallback(() => {
     setViewMode((prev) =>
@@ -440,6 +447,7 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
       { id: "action-copilot", label: "Open Copilot Chat", type: "action" as const },
       { id: "action-resume", label: "View Resume (PDF)", type: "action" as const },
       { id: "action-dino", label: "Play Dino Runner", type: "action" as const },
+      { id: "action-boot", label: "Replay IDE Boot Sequence", type: "action" as const },
     ],
     [],
   );
@@ -478,6 +486,7 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
     (id: string) => {
       setActiveFile(id);
       setOpenTabs((prev) => (prev.includes(id) ? prev : [...prev, id]));
+      setMobileSidebar(false);
       playSound("click");
     },
     [playSound],
@@ -539,9 +548,13 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
         setShowDino(true);
         return;
       }
+      if (id === "action-boot") {
+        replayBootSequence();
+        return;
+      }
       openFile(id);
     },
-    [openFile],
+    [openFile, replayBootSequence],
   );
 
   const handlePaletteSelect = useCallback(
@@ -609,11 +622,22 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
         openFile(result.openFileId);
       }
 
+      if (result.triggerBoot) {
+        replayBootSequence();
+      }
+
       if (result.lines && result.lines.length > 0) {
         setTerminalLines((prev) => [...prev, ...result.lines!]);
       }
     },
-    [activeThemeLabel, openFile, setTheme, terminalHistory, terminalPath],
+    [
+      activeThemeLabel,
+      openFile,
+      replayBootSequence,
+      setTheme,
+      terminalHistory,
+      terminalPath,
+    ],
   );
 
   const maxMessages = 15 + chatBoost;
@@ -666,12 +690,12 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
         });
       } catch {
         const fallback = question.toLowerCase().includes("tech")
-          ? "Stack: React, Next.js, Tailwind, Node.js, Flask, PostgreSQL, Prisma, AI/ML tooling."
+          ? "Stack: Python, FastAPI, TypeScript, React 19, Next.js 16, Neo4j, SQLite FTS5, PostgreSQL, Prisma, Docker."
           : question.toLowerCase().includes("project")
-            ? "Projects include DSA Tracker, Expense Tracker, Weather Forecast App, and Finance Track."
+            ? "Flagship projects include Pradite, Hybrid GraphRAG Engine (0.931 Ragas), NotebookLM-lite, Ghost AI, and DSA Tracker Pro."
             : question.toLowerCase().includes("intern")
-              ? "Yes, available for internships and engineering collaborations."
-              : "Outside coding: gym training, problem solving, and building side projects.";
+              ? "Yes — Rajat was an SDE Intern at Sparqor Technologies & Co-Founder @ Pradite, and is open to Python / AI / Full-Stack engineering roles."
+              : "Beyond engineering: 160+ DSA problems solved, gym training, and shipping local-first AI tools.";
         setChatMessages((prev) => [
           ...prev,
           { role: "assistant", text: fallback },
@@ -1036,6 +1060,8 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
       viewMode,
       setViewMode,
       toggleViewMode,
+      bootNonce,
+      replayBootSequence,
       soundEnabled,
       setSoundEnabled,
       toggleSound,
@@ -1115,6 +1141,8 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
       viewMode,
       setViewMode,
       toggleViewMode,
+      bootNonce,
+      replayBootSequence,
       soundEnabled,
       setSoundEnabled,
       toggleSound,

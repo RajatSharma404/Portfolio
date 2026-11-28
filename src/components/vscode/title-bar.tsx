@@ -66,17 +66,17 @@ export function TitleBar() {
       {/* Central Command Palette Trigger */}
       <button
         onClick={togglePalette}
-        className="flex w-full max-w-85 items-center justify-center rounded-md border border-white/10 bg-[#2a2d2e] px-3 py-1 text-xs text-(--text-muted) hover:bg-white/10 hover:border-white/20 transition-colors"
+        className="mx-2 flex min-w-0 flex-1 max-w-85 items-center justify-center rounded-md border border-white/10 bg-[#2a2d2e] px-2.5 py-1 text-xs text-(--text-muted) hover:bg-white/10 hover:border-white/20 transition-colors"
       >
-        <Search size={12} className="mr-2 text-white/60" />
-        <span className="text-white/80">rajat-sharma : portfolio</span>
-        <span className="ml-3 rounded border border-white/20 px-1 text-[10px] text-white/60">
+        <Search size={12} className="mr-1.5 shrink-0 text-white/60" />
+        <span className="truncate text-white/80">rajat-sharma : portfolio</span>
+        <span className="ml-2 hidden sm:inline shrink-0 rounded border border-white/20 px-1 text-[10px] text-white/60">
           Ctrl P
         </span>
       </button>
 
       {/* Theme Picker Trigger */}
-      <div className="relative flex w-40 justify-end">
+      <div className="relative flex shrink-0 justify-end">
         <button
           onClick={() => setThemePickerOpen((prev) => !prev)}
           aria-label="Open theme picker"
@@ -104,7 +104,7 @@ export function TitleBar() {
               {themes.map((item) => (
                 <button
                   key={item.value}
-                  className="flex w-full items-center gap-2 rounded px-2 py-1.5 text-left text-xs text-white hover:bg-[#007acc] transition-colors"
+                  className="flex w-full items-center gap-2 rounded px-2 py-1.5 text-left text-xs text-(--text-main) hover:bg-(--accent) hover:text-[#0e0e11] transition-colors"
                   onClick={() => {
                     setTheme(item.value);
                     playSound("click");

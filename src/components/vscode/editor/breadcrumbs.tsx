@@ -37,7 +37,7 @@ export function Breadcrumbs() {
       {rawData?.symbol && (
         <>
           <ChevronRight size={11} className="text-white/30" />
-          <span className="text-cyan-300/80 truncate font-semibold">
+          <span className="text-(--accent) truncate font-semibold">
             {rawData.symbol}
           </span>
         </>

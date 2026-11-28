@@ -1,7 +1,11 @@
 "use client";
 
 import React from "react";
+import { ArrowUpRight, Check, Copy, Send } from "lucide-react";
 import { useWorkspace } from "@/context/workspace-context";
+import { ScrollReveal, StaggerContainer, StaggerItem } from "@/components/ui/scroll-reveal";
+import { GlowCard } from "@/components/ui/glow-card";
+import { MagneticButton } from "@/components/ui/magnetic-button";
 
 export function ContactSection() {
   const {
@@ -48,137 +52,173 @@ export function ContactSection() {
   ];
 
   return (
-    <div className="px-5 py-5 md:px-8">
-      <section className="section-card rounded-[28px] p-6">
-        <h2 className="display-font text-3xl text-white">Contact</h2>
-        <p className="mt-2 text-sm text-(--text-muted)">
-          Open for collaboration, internships, and interesting engineering
-          problems.
-        </p>
-      </section>
+    <div className="px-5 py-5 md:px-8 space-y-5">
+      <ScrollReveal>
+        <section className="section-card panel-sheen rounded-2xl p-6">
+          <p className="text-[10px] uppercase tracking-[0.28em] text-(--accent) font-mono">
+            Direct Communication // contact.css
+          </p>
+          <h2 className="display-font mt-1.5 text-3xl text-(--text-main)">
+            Contact
+          </h2>
+          <p className="mt-2 text-sm text-(--text-muted)">
+            Open for Python / AI Engineering roles, full-stack systems internships, and ambitious engineering collaborations.
+          </p>
+        </section>
+      </ScrollReveal>
 
-      <div className="mt-5 grid gap-4 lg:grid-cols-[0.95fr_1.05fr]">
-        <div className="space-y-3">
+      <div className="grid gap-4 lg:grid-cols-[0.95fr_1.05fr]">
+        <StaggerContainer className="space-y-3">
           {contactCards.map((card) => (
-            <div
-              key={card.title}
-              className="section-card rounded-2xl p-4 transition-transform hover:-translate-y-0.5"
-            >
-              <a
-                href={card.link}
-                target={card.link.startsWith("mailto:") ? undefined : "_blank"}
-                rel={card.link.startsWith("mailto:") ? undefined : "noreferrer"}
-              >
-                <p className="text-xs uppercase tracking-[0.2em] text-[#8f8f8f] font-mono">
-                  {card.title}
-                </p>
-                <p className="mt-1 text-sm text-[#e7e7e7] truncate">
-                  {card.value}
-                </p>
-              </a>
-              {card.title === "EMAIL" && (
-                <button
-                  className="mt-2.5 rounded-md border border-white/20 bg-white/5 px-2.5 py-1 text-xs text-cyan-100 hover:bg-white/10 transition-colors"
-                  onClick={copyEmailAddress}
+            <StaggerItem key={card.title}>
+              <GlowCard as="div" className="rounded-xl p-4">
+                <a
+                  href={card.link}
+                  target={card.link.startsWith("mailto:") ? undefined : "_blank"}
+                  rel={card.link.startsWith("mailto:") ? undefined : "noreferrer"}
+                  className="flex items-center justify-between gap-2 group"
                 >
-                  {emailCopied ? "✓ Copied to clipboard" : "Copy email"}
-                </button>
-              )}
-            </div>
+                  <div className="min-w-0">
+                    <p className="text-[10px] uppercase tracking-[0.22em] text-(--accent) font-mono">
+                      {card.title}
+                    </p>
+                    <p className="mt-1 text-sm text-(--text-main) truncate">
+                      {card.value}
+                    </p>
+                  </div>
+                  <ArrowUpRight
+                    size={14}
+                    className="shrink-0 text-(--text-muted) group-hover:text-(--accent) transition-colors"
+                  />
+                </a>
+                {card.title === "EMAIL" && (
+                  <button
+                    type="button"
+                    className="mt-2.5 inline-flex items-center gap-1.5 rounded-md border border-(--border) bg-black/30 px-2.5 py-1 text-xs font-mono text-(--text-main) hover:border-(--accent)/50 hover:text-(--accent) transition-colors"
+                    onClick={copyEmailAddress}
+                  >
+                    {emailCopied ? <Check size={12} className="text-emerald-400" /> : <Copy size={12} />}
+                    <span>{emailCopied ? "Copied to clipboard" : "Copy email"}</span>
+                  </button>
+                )}
+              </GlowCard>
+            </StaggerItem>
           ))}
-        </div>
+        </StaggerContainer>
 
-        <form
-          className="accent-outline rounded-3xl border border-[#569cd6]/28 bg-[#171b22] p-5 code-font text-sm"
-          onSubmit={submitContactForm}
-        >
-          <p className="text-(--comment)">{`// contact.css / submit-message`}</p>
-          <p className="mt-2 text-[#d8d8d8]">Send a direct message:</p>
-
-          <label className="mt-4 block text-xs uppercase tracking-[0.2em] text-[#8fa2c7]">
-            Name
-          </label>
-          <input
-            value={contactForm.name}
-            onChange={(event) =>
-              setContactForm((prev) => ({
-                ...prev,
-                name: event.target.value,
-              }))
-            }
-            className="mt-1 w-full rounded-lg border border-white/15 bg-black/30 px-3 py-2 text-sm text-white outline-none focus:border-cyan-300/60 transition-colors"
-            placeholder="Your name"
-            required
-          />
-
-          <label className="mt-4 block text-xs uppercase tracking-[0.2em] text-[#8fa2c7]">
-            Email
-          </label>
-          <input
-            type="email"
-            value={contactForm.email}
-            onChange={(event) =>
-              setContactForm((prev) => ({
-                ...prev,
-                email: event.target.value,
-              }))
-            }
-            className="mt-1 w-full rounded-lg border border-white/15 bg-black/30 px-3 py-2 text-sm text-white outline-none focus:border-cyan-300/60 transition-colors"
-            placeholder="you@example.com"
-            required
-          />
-
-          <label className="mt-4 block text-xs uppercase tracking-[0.2em] text-[#8fa2c7]">
-            Message
-          </label>
-          <textarea
-            value={contactForm.message}
-            onChange={(event) =>
-              setContactForm((prev) => ({
-                ...prev,
-                message: event.target.value,
-              }))
-            }
-            className="mt-1 min-h-28 w-full rounded-lg border border-white/15 bg-black/30 px-3 py-2 text-sm text-white outline-none focus:border-cyan-300/60 transition-colors"
-            placeholder="Tell me about your idea or opportunity..."
-            maxLength={3000}
-            required
-          />
-
-          {/* Honeypot anti-spam field */}
-          <input
-            id="contact-website"
-            type="text"
-            tabIndex={-1}
-            autoComplete="off"
-            value={contactForm.website}
-            onChange={(event) =>
-              setContactForm((prev) => ({
-                ...prev,
-                website: event.target.value,
-              }))
-            }
-            className="hidden"
-          />
-
-          <button
-            type="submit"
-            aria-label="Send contact message"
-            className="mt-5 rounded-full border border-[#6c63ff]/45 bg-[#6c63ff] px-6 py-2.5 text-xs font-semibold text-white transition hover:brightness-110 disabled:opacity-60 shadow-lg shadow-indigo-500/20"
-            disabled={contactSubmitting}
-          >
-            {contactSubmitting ? "Sending..." : "Send Message"}
-          </button>
-          {contactFeedback && (
-            <p
-              className="mt-3 text-xs text-cyan-200"
-              role="status"
-              aria-live="polite"
+        <ScrollReveal delay={0.1}>
+          <GlowCard as="div" className="rounded-2xl p-5 md:p-6">
+            <form
+              className="code-font text-sm"
+              onSubmit={submitContactForm}
             >
-              {contactFeedback}
-            </p>
-          )}
-        </form>
+              <p className="text-(--comment)">{`/* contact.css // direct-dispatch */`}</p>
+              <p className="mt-2 text-(--text-main)">Send a direct message:</p>
+
+              <label
+                htmlFor="contact-name"
+                className="mt-4 block text-[11px] uppercase tracking-[0.2em] text-(--text-muted)"
+              >
+                Name
+              </label>
+              <input
+                id="contact-name"
+                value={contactForm.name}
+                onChange={(event) =>
+                  setContactForm((prev) => ({
+                    ...prev,
+                    name: event.target.value,
+                  }))
+                }
+                className="mt-1.5 w-full rounded-lg border border-(--border) bg-black/35 px-3 py-2 text-sm text-(--text-main) outline-none focus:border-(--accent) transition-colors"
+                placeholder="Your name"
+                required
+              />
+
+              <label
+                htmlFor="contact-email"
+                className="mt-4 block text-[11px] uppercase tracking-[0.2em] text-(--text-muted)"
+              >
+                Email
+              </label>
+              <input
+                id="contact-email"
+                type="email"
+                value={contactForm.email}
+                onChange={(event) =>
+                  setContactForm((prev) => ({
+                    ...prev,
+                    email: event.target.value,
+                  }))
+                }
+                className="mt-1.5 w-full rounded-lg border border-(--border) bg-black/35 px-3 py-2 text-sm text-(--text-main) outline-none focus:border-(--accent) transition-colors"
+                placeholder="you@example.com"
+                required
+              />
+
+              <label
+                htmlFor="contact-message"
+                className="mt-4 block text-[11px] uppercase tracking-[0.2em] text-(--text-muted)"
+              >
+                Message
+              </label>
+              <textarea
+                id="contact-message"
+                value={contactForm.message}
+                onChange={(event) =>
+                  setContactForm((prev) => ({
+                    ...prev,
+                    message: event.target.value,
+                  }))
+                }
+                className="mt-1.5 min-h-32 w-full rounded-lg border border-(--border) bg-black/35 px-3 py-2 text-sm text-(--text-main) outline-none focus:border-(--accent) transition-colors"
+                placeholder="Tell me about the role, project, or collaboration..."
+                maxLength={3000}
+                required
+              />
+
+              {/* Honeypot anti-spam field */}
+              <input
+                id="contact-website"
+                type="text"
+                tabIndex={-1}
+                autoComplete="off"
+                value={contactForm.website}
+                onChange={(event) =>
+                  setContactForm((prev) => ({
+                    ...prev,
+                    website: event.target.value,
+                  }))
+                }
+                className="hidden"
+              />
+
+              <div className="mt-5">
+                <MagneticButton>
+                  <button
+                    type="submit"
+                    aria-label="Send contact message"
+                    className="inline-flex items-center gap-2 rounded-lg border border-(--accent) bg-(--accent) px-6 py-2.5 text-xs font-semibold text-[#0e0e11] transition hover:brightness-105 disabled:opacity-60"
+                    disabled={contactSubmitting}
+                  >
+                    <Send size={13} />
+                    <span>{contactSubmitting ? "Sending..." : "Send Message"}</span>
+                  </button>
+                </MagneticButton>
+              </div>
+
+              {contactFeedback && (
+                <p
+                  className="mt-3 text-xs text-emerald-300"
+                  role="status"
+                  aria-live="polite"
+                >
+                  {contactFeedback}
+                </p>
+              )}
+            </form>
+          </GlowCard>
+        </ScrollReveal>
       </div>
     </div>
   );

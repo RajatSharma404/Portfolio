@@ -2,6 +2,7 @@
 
 import React from "react";
 import type { Token } from "@/types/vscode";
+import { ScrollReveal } from "@/components/ui/scroll-reveal";
 
 export function PackageSection() {
   const tokenClass: Record<Token["type"], string> = {
@@ -16,10 +17,10 @@ export function PackageSection() {
   const packageLines: Token[][] = [
     [{ text: "{", type: "plain" }],
     [{ text: '  "name": "rajat-portfolio",', type: "str" }],
-    [{ text: '  "version": "2.0.0",', type: "str" }],
+    [{ text: '  "version": "2.1.0",', type: "str" }],
     [
       {
-        text: '  "description": "A developer who ships things",',
+        text: '  "description": "Python & AI Systems Engineer · Co-Founder @ Pradite",',
         type: "str",
       },
     ],
@@ -32,28 +33,28 @@ export function PackageSection() {
     [{ text: '  "skills": {', type: "str" }],
     [
       {
-        text: '    "languages": ["C++", "Java", "Python", "JavaScript", "TypeScript"],',
+        text: '    "languages": ["Python", "TypeScript", "JavaScript", "C++", "Java", "Go", "SQL"],',
         type: "str",
       },
     ],
     [
       {
-        text: '    "frameworks": ["React", "Next.js", "FastAPI", "Express", "Node.js"],',
+        text: '    "ai_and_retrieval": ["FastAPI", "Neo4j", "SQLite FTS5", "ChromaDB", "FlashRank", "Ollama", "Ragas"],',
         type: "str",
       },
     ],
-    [{ text: '    "databases": ["PostgreSQL", "SQLite", "Prisma"],', type: "str" }],
-    [{ text: '    "tools": ["Git", "Tailwind CSS", "Framer Motion", "Docker"]', type: "str" }],
+    [
+      {
+        text: '    "frameworks": ["React 19", "Next.js 16", "Express 5", "Node.js"],',
+        type: "str",
+      },
+    ],
+    [{ text: '    "databases": ["PostgreSQL", "Prisma", "Supabase", "SQLite WAL"],', type: "str" }],
+    [{ text: '    "tools": ["Docker", "AWS EC2/S3", "Vitest", "Pytest", "Lenis", "Framer Motion"]', type: "str" }],
     [{ text: "  },", type: "plain" }],
     [
       {
-        text: '  "interests": ["AI/ML Agents", "Full-Stack Web", "DSA", "Open Source"],',
-        type: "str",
-      },
-    ],
-    [
-      {
-        text: '  "available_for": "Internships, Collaborations, and Engineering Roles",',
+        text: '  "available_for": "Python, AI Engineering, and Full-Stack Roles",',
         type: "str",
       },
     ],
@@ -62,12 +63,12 @@ export function PackageSection() {
   ];
 
   return (
-    <div className="p-6 font-mono text-xs md:text-sm bg-(--bg-main) min-h-full">
-      <div className="rounded-xl bg-black/20 border border-white/5 p-4 space-y-1">
+    <ScrollReveal className="p-6 font-mono text-xs md:text-sm bg-(--bg-main) min-h-full">
+      <div className="rounded-xl bg-black/25 border border-(--border) p-4 space-y-1">
         {packageLines.map((line, lineIdx) => (
           <div
             key={`pkg-${lineIdx + 1}`}
-            className="flex items-start gap-4 py-0.5 hover:bg-white/5 rounded px-2"
+            className="flex items-start gap-4 py-0.5 hover:bg-white/5 rounded px-2 transition-colors"
           >
             <span className="w-6 select-none text-right text-(--text-muted) text-xs">
               {lineIdx + 1}
@@ -85,6 +86,6 @@ export function PackageSection() {
           </div>
         ))}
       </div>
-    </div>
+    </ScrollReveal>
   );
 }

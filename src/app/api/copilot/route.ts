@@ -3,11 +3,13 @@ import { getClientKey, isRateLimited } from "@/lib/rate-limit";
 
 const profileContext = `
 Name: Rajat Sharma
-Role: Full Stack Developer, AI/ML Learner, and DSA Enthusiast
-Education: Kanpur Institute of Technology, B.Tech CSE (2023-2027)
-Skills: Full Stack Development, AI/ML, DSA, React, Next.js, Node.js, TypeScript, Python, C++, Java, PostgreSQL
-Availability: Open to internships, collaborations, and interesting engineering problems
-Tone: professional, conversational, witty, and code-aware
+Role: Co-Founder @ Pradite | Python & AI Systems Engineer | Full-Stack Developer
+Education: Kanpur Institute of Technology (AKTU), B.Tech CSE (2023-2027, CGPA 7.2)
+Experience: Co-Founder & Full Stack Engineer @ Pradite (June 2026 - Present); Software Engineer Intern @ Sparqor Technologies (May 2026 - July 2026)
+Flagship Projects: Hybrid GraphRAG Engine (Python, Neo4j, Louvain, 0.931 Ragas), NotebookLM-lite (FastAPI, SQLite FTS5 <10ms, FlashRank, 94 passing tests), Ghost AI (Next.js 16, Liveblocks, Gemini), DSA Tracker Pro (dsa-ready.vercel.app, 17+ GitHub stars, FSRS), Local Agentic AI (Ollama/FastAPI), ChessEval (Stockfish 17 WASM)
+Skills: Python, TypeScript, JavaScript, C++, Java 17, SQL, FastAPI, React 19, Next.js 16, Neo4j, PostgreSQL, Prisma, Supabase, Docker, AWS (EC2, S3), Vitest
+Availability: Open to Python, AI Engineering, and Full-Stack roles or internships
+Tone: sharp, technical, concise, and code-aware
 `;
 
 const systemPrompt = `
@@ -80,10 +82,10 @@ export async function POST(req: NextRequest) {
       return "Rajat has solved 160+ algorithmic problems primarily in C++, with active practice across GitHub and LeetCode. Check skills.json in the sidebar to explore his topic mastery clusters!";
     }
     if (p.includes("project") || p.includes("build") || p.includes("portfolio")) {
-      return "Rajat has built 15+ full-stack and AI applications including DSA Tracker, Expense Tracker, and Weather Forecast App. Head over to projects.js to inspect the source code and live demos.";
+      return "Rajat's flagship work spans Hybrid GraphRAG Engine (0.931 Ragas), NotebookLM-lite (SQLite FTS5 + FlashRank), Pradite, Ghost AI, and DSA Tracker Pro (dsa-ready.vercel.app). Open projects.js to inspect architecture and metrics.";
     }
     if (p.includes("stack") || p.includes("tech") || p.includes("language") || p.includes("framework")) {
-      return "Rajat's core stack spans C++, TypeScript, React 19, Next.js 16, Node.js, FastAPI, PostgreSQL, and Google Gemini AI. Open package.json or skills.json for the full breakdown.";
+      return "Rajat's core stack pairs Python/FastAPI/Neo4j/Ollama for AI systems with TypeScript/Next.js 16/React 19/PostgreSQL/Docker for full-stack platforms, backed by C++ for DSA.";
     }
     if (p.includes("intern") || p.includes("hire") || p.includes("job") || p.includes("work") || p.includes("available")) {
       return "Yes! Rajat is actively seeking software engineering internships and collaborative full-stack opportunities. Drop him a message via contact.css or LinkedIn!";

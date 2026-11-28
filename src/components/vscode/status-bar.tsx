@@ -85,7 +85,7 @@ export function StatusBar() {
           >
             {soundEnabled ? (
               <>
-                <Volume2 size={12} className="text-cyan-200" />
+                <Volume2 size={12} className="text-(--accent)" />
                 <span className="hidden md:inline text-[10px]">Sound: ON</span>
               </>
             ) : (
@@ -98,7 +98,7 @@ export function StatusBar() {
           {soundEnabled && (
             <button
               onClick={cycleSoundPreset}
-              className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-white/10 hover:bg-white/20 text-cyan-200 transition-colors cursor-pointer"
+              className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-white/10 hover:bg-white/20 text-(--text-main) transition-colors cursor-pointer"
               title="Click to cycle mechanical switch preset: Cherry MX Blue, MX Brown, Classic"
             >
               {soundPreset === "mx-blue"
@@ -110,14 +110,14 @@ export function StatusBar() {
           )}
         </div>
 
-        <span className="text-white/80">
+        <span className="hidden sm:inline whitespace-nowrap text-white/80">
           Ln {currentLine}, Col 1
         </span>
-        <span className="hidden sm:inline text-white/80">UTF-8</span>
-        <span className="hover:bg-white/20 px-1.5 py-0.5 rounded transition-colors">
+        <span className="hidden sm:inline whitespace-nowrap text-white/80">UTF-8</span>
+        <span className="whitespace-nowrap hover:bg-white/20 px-1.5 py-0.5 rounded transition-colors">
           {getLanguageLabel(currentFileNode?.ext)}
         </span>
-        <span className="hidden md:inline text-white/80">Prettier: ✓</span>
+        <span className="hidden md:inline whitespace-nowrap text-white/80">Prettier: ✓</span>
       </div>
     </footer>
   );

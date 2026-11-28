@@ -30,11 +30,12 @@ export function CommandPalette() {
     <AnimatePresence>
       {paletteOpen && (
         <motion.div
-          className="fixed inset-0 z-50 flex items-start justify-center bg-black/50 backdrop-blur-xs pt-16 px-4"
+          className="fixed inset-0 z-50 flex items-start justify-center bg-black/60 backdrop-blur-sm pt-16 px-4"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={closePalette}
+          data-lenis-prevent
           role="dialog"
           aria-modal="true"
           aria-label="Command palette overlay"
@@ -44,12 +45,12 @@ export function CommandPalette() {
             animate={{ y: 0, opacity: 1, scale: 1 }}
             exit={{ y: -15, opacity: 0, scale: 0.98 }}
             transition={{ duration: 0.15 }}
-            className="w-full max-w-2xl rounded-xl border border-(--border) bg-[#1f2229] shadow-2xl overflow-hidden"
+            className="w-full max-w-2xl rounded-xl border border-(--border) bg-(--bg-main) shadow-2xl overflow-hidden"
             onClick={(event) => event.stopPropagation()}
           >
             {/* Search Input */}
-            <div className="flex items-center gap-2 border-b border-white/10 p-3.5 bg-[#171a20]">
-              <Search size={16} className="text-white/60" />
+            <div className="flex items-center gap-2 border-b border-(--border) p-3.5 bg-(--bg-sidebar)">
+              <Search size={16} className="text-(--accent)" />
               <input
                 aria-label="Command palette query"
                 autoFocus
@@ -59,7 +60,7 @@ export function CommandPalette() {
                   setPaletteIndex(0);
                 }}
                 placeholder="> Type a command or search files..."
-                className="w-full border-none bg-transparent code-font text-sm text-white placeholder:text-white/40 outline-none"
+                className="w-full border-none bg-transparent code-font text-sm text-(--text-main) placeholder:text-(--text-muted) outline-none"
               />
             </div>
 
@@ -76,13 +77,17 @@ export function CommandPalette() {
                     data-active={index === paletteIndex}
                     className={`flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-xs transition-colors ${
                       index === paletteIndex
-                        ? "bg-[#007acc] text-white font-medium"
-                        : "text-[#d0d0d0] hover:bg-white/5"
+                        ? "bg-(--accent) text-[#0e0e11] font-semibold"
+                        : "text-(--text-main) hover:bg-white/5"
                     }`}
                     onClick={() => handlePaletteSelect(item.id)}
                   >
                     <span>{item.label}</span>
-                    <span className="text-[10px] text-white/50 uppercase tracking-wider">
+                    <span
+                      className={`text-[10px] uppercase tracking-wider font-mono ${
+                        index === paletteIndex ? "text-[#0e0e11]/75" : "text-(--text-muted)"
+                      }`}
+                    >
                       {item.type}
                     </span>
                   </button>

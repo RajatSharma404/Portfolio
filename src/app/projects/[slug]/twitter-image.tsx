@@ -30,11 +30,11 @@ export default async function ProjectTwitterImage({
   return new ImageResponse(
     <SocialPreview
       title={project.title}
-      subtitle={project.category}
+      subtitle={(project.categories ?? [project.category]).join(" · ")}
       detail={project.impact}
-      footer={`${project.stack.slice(0, 3).join(" · ")} · rajat-portfolio.vercel.app/projects/${project.slug}`}
-      accent="#a78bfa"
-      glow="rgba(167, 139, 250, 0.22)"
+      footer={`${project.stack.slice(0, 3).join(" · ")} · portfolio-chi-self-31.vercel.app/projects/${project.slug}`}
+      accent="#e5a93c"
+      glow="rgba(229, 169, 60, 0.2)"
     />,
     size,
   );

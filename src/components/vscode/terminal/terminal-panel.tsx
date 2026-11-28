@@ -84,9 +84,9 @@ function evaluateDebugExpression(expr: string): string {
     return JSON.stringify(
       {
         name: "Rajat Sharma",
-        role: "Full Stack Developer & AI Tooling",
+        role: "Python & AI Systems Engineer · Co-Founder @ Pradite",
         questionsSolved: "160+",
-        status: "Open to internships",
+        status: "Open to Python / AI / Full-Stack roles",
       },
       null,
       2,
@@ -95,12 +95,13 @@ function evaluateDebugExpression(expr: string): string {
   if (trimmed === "portfolio.projects") {
     return JSON.stringify(
       [
-        "DSA Tracker",
-        "Expense Tracker",
-        "Weather Forecast App",
-        "Finance Track",
-        "Chess Engine Evaluator",
-        "Adaptive Fitness Planner",
+        "Pradite",
+        "Hybrid GraphRAG Engine",
+        "NotebookLM-lite",
+        "Ghost AI",
+        "DSA Tracker Pro",
+        "Local Agentic AI",
+        "ChessEval",
       ],
       null,
       2,
@@ -229,6 +230,7 @@ export function TerminalPanel() {
     "open",
     "clear",
     "play",
+    "boot",
     "contact",
     "git status",
     "git log",
@@ -340,6 +342,7 @@ export function TerminalPanel() {
     <AnimatePresence>
       {terminalOpen && (
         <motion.section
+          data-lenis-prevent
           initial={{ y: 260, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: 260, opacity: 0 }}

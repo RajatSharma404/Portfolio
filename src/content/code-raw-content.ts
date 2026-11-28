@@ -36,7 +36,7 @@ export const rawCodeRegistry: Record<string, RawFileContent> = {
         { text: '    name: "Rajat Sharma",', type: "str" },
       ],
       [
-        { text: '    role: "Co-Founder @ Pradite | Full-Stack Systems Engineer",', type: "str" },
+        { text: '    role: "Python & AI Systems Engineer · Co-Founder @ Pradite",', type: "str" },
       ],
       [
         { text: '    venture: "Pradite (https://pradite.com)",', type: "str" },
@@ -49,9 +49,9 @@ export const rawCodeRegistry: Record<string, RawFileContent> = {
       ],
       [
         { text: "    focusAreas: [", type: "plain" },
+        { text: '"Python / GraphRAG", ', type: "str" },
         { text: '"Local-First AI", ', type: "str" },
-        { text: '"Web Systems", ', type: "str" },
-        { text: '"Algorithmic Workstations"]', type: "str" },
+        { text: '"Full-Stack Systems"]', type: "str" },
       ],
       [
         { text: "  };", type: "plain" },
@@ -206,125 +206,7 @@ export default function HomeHero() {
     filename: "projects.js",
     language: "JavaScript",
     symbol: "export const projectItems",
-    lines: [
-      [
-        { text: "// Flagship engineering projects & ventures", type: "com" },
-      ],
-      [
-        { text: "export const projectItems = [", type: "kw" },
-      ],
-      [
-        { text: "  {", type: "plain" },
-      ],
-      [
-        { text: '    slug: "pradite",', type: "str" },
-      ],
-      [
-        { text: '    title: "Pradite (Venture)",', type: "str" },
-      ],
-      [
-        { text: '    category: "Venture",', type: "str" },
-      ],
-      [
-        { text: '    stack: ["React", "TypeScript", "WASM", "Local-First", "Encryption"],', type: "str" },
-      ],
-      [
-        { text: '    live: "https://pradite.com"', type: "str" },
-      ],
-      [
-        { text: "  },", type: "plain" },
-      ],
-      [
-        { text: "  {", type: "plain" },
-      ],
-      [
-        { text: '    slug: "ghost-ai",', type: "str" },
-      ],
-      [
-        { text: '    title: "Ghost AI",', type: "str" },
-      ],
-      [
-        { text: '    category: "AI",', type: "str" },
-      ],
-      [
-        { text: '    stack: ["Next.js 16", "React 19", "Liveblocks", "Gemini API"],', type: "str" },
-      ],
-      [
-        { text: '    github: "https://github.com/RajatSharma404/ghost-ai",', type: "str" },
-      ],
-      [
-        { text: '    live: "https://ghost-ai-omega-ten.vercel.app"', type: "str" },
-      ],
-      [
-        { text: "  },", type: "plain" },
-      ],
-      [
-        { text: "  {", type: "plain" },
-      ],
-      [
-        { text: '    slug: "notebooklm-lite",', type: "str" },
-      ],
-      [
-        { text: '    title: "NotebookLM-lite",', type: "str" },
-      ],
-      [
-        { text: '    category: "AI",', type: "str" },
-      ],
-      [
-        { text: '    stack: ["Python", "FastAPI", "SQLite FTS5", "Cross-Encoder"],', type: "str" },
-      ],
-      [
-        { text: '    github: "https://github.com/RajatSharma404/NotebookLM-lite"', type: "str" },
-      ],
-      [
-        { text: "  },", type: "plain" },
-      ],
-      [
-        { text: "  {", type: "plain" },
-      ],
-      [
-        { text: '    slug: "dsa-tracker",', type: "str" },
-      ],
-      [
-        { text: '    title: "DSA Tracker Mastery",', type: "str" },
-      ],
-      [
-        { text: '    category: "Productivity",', type: "str" },
-      ],
-      [
-        { text: '    stack: ["TypeScript", "React", "Chart.js", "DSA Patterns"],', type: "str" },
-      ],
-      [
-        { text: '    github: "https://github.com/RajatSharma404/DSA-Tracker"', type: "str" },
-      ],
-      [
-        { text: "  },", type: "plain" },
-      ],
-      [
-        { text: "  {", type: "plain" },
-      ],
-      [
-        { text: '    slug: "chess-eval",', type: "str" },
-      ],
-      [
-        { text: '    title: "ChessEval",', type: "str" },
-      ],
-      [
-        { text: '    category: "AI",', type: "str" },
-      ],
-      [
-        { text: '    stack: ["TypeScript", "Stockfish 17 WASM", "Web Workers"],', type: "str" },
-      ],
-      [
-        { text: '    github: "https://github.com/RajatSharma404/Chess-Eval"', type: "str" },
-      ],
-      [
-        { text: "  }", type: "plain" },
-      ],
-      [
-        { text: "];", type: "kw" },
-      ],
-    ],
+    lines: [],
     rawString: `// Flagship engineering projects & ventures
 export const projectItems = [
   {
@@ -333,6 +215,14 @@ export const projectItems = [
     category: "Venture",
     stack: ["React", "TypeScript", "WASM", "Local-First", "Encryption"],
     live: "https://pradite.com"
+  },
+  {
+    slug: "graphrag",
+    title: "Hybrid GraphRAG Engine",
+    category: "AI",
+    stack: ["Python 3.13", "FastAPI", "Neo4j 5.20", "Louvain", "Ollama"],
+    github: "https://github.com/RajatSharma404/GraphRAG",
+    ragasScore: 0.931
   },
   {
     slug: "ghost-ai",
@@ -346,15 +236,16 @@ export const projectItems = [
     slug: "notebooklm-lite",
     title: "NotebookLM-lite",
     category: "AI",
-    stack: ["Python", "FastAPI", "SQLite FTS5", "Cross-Encoder"],
+    stack: ["Python", "FastAPI", "SQLite FTS5", "FlashRank"],
     github: "https://github.com/RajatSharma404/NotebookLM-lite"
   },
   {
     slug: "dsa-tracker",
-    title: "DSA Tracker Mastery",
+    title: "DSA Tracker Pro",
     category: "Productivity",
-    stack: ["TypeScript", "React", "Chart.js", "DSA Patterns"],
-    github: "https://github.com/RajatSharma404/DSA-Tracker"
+    stack: ["TypeScript", "Next.js 15", "Prisma", "PostgreSQL"],
+    github: "https://github.com/RajatSharma404/DSA-Tracker",
+    live: "https://dsa-ready.vercel.app"
   },
   {
     slug: "chess-eval",
@@ -490,99 +381,7 @@ export const projectItems = [
     filename: "experience.ts",
     language: "TypeScript",
     symbol: "export const experienceTimeline: ExperienceItem[]",
-    lines: [
-      [
-        { text: "export interface ExperienceItem {", type: "kw" },
-      ],
-      [
-        { text: "  period: string;", type: "kw" },
-      ],
-      [
-        { text: "  role: string;", type: "kw" },
-      ],
-      [
-        { text: "  organization: string;", type: "kw" },
-      ],
-      [
-        { text: "  description: string;", type: "kw" },
-      ],
-      [
-        { text: "  tags: string[];", type: "kw" },
-      ],
-      [
-        { text: "}", type: "kw" },
-      ],
-      [],
-      [
-        { text: "export const experienceTimeline: ExperienceItem[] = [", type: "kw" },
-      ],
-      [
-        { text: "  {", type: "plain" },
-      ],
-      [
-        { text: '    period: "2025 - Present",', type: "str" },
-      ],
-      [
-        { text: '    role: "Co-Founder & Systems Architect",', type: "str" },
-      ],
-      [
-        { text: '    organization: "Pradite (https://pradite.com)",', type: "str" },
-      ],
-      [
-        { text: '    description: "Architecting privacy-first developer tools with zero-telemetry client execution and local vector memory.",', type: "str" },
-      ],
-      [
-        { text: '    tags: ["WASM", "React", "TypeScript", "Local-First", "Encryption"]', type: "str" },
-      ],
-      [
-        { text: "  },", type: "plain" },
-      ],
-      [
-        { text: "  {", type: "plain" },
-      ],
-      [
-        { text: '    period: "2024 - Present",', type: "str" },
-      ],
-      [
-        { text: '    role: "Open-Source Creator & Systems Engineer",', type: "str" },
-      ],
-      [
-        { text: '    organization: "Ghost AI, NotebookLM-lite & DSA-Tracker",', type: "str" },
-      ],
-      [
-        { text: '    description: "Designed sub-3s real-time architecture platforms and local RAG with SQLite FTS5.",', type: "str" },
-      ],
-      [
-        { text: '    tags: ["Next.js 16", "React 19", "FastAPI", "Python", "SQLite FTS5", "Liveblocks"]', type: "str" },
-      ],
-      [
-        { text: "  },", type: "plain" },
-      ],
-      [
-        { text: "  {", type: "plain" },
-      ],
-      [
-        { text: '    period: "2023 - 2027",', type: "str" },
-      ],
-      [
-        { text: '    role: "B.Tech in Computer Science & Engineering",', type: "str" },
-      ],
-      [
-        { text: '    organization: "Kanpur Institute of Technology",', type: "str" },
-      ],
-      [
-        { text: '    description: "160+ algorithmic problems solved in C++ on GitHub & LeetCode. DP, Graphs, and Trees.",', type: "str" },
-      ],
-      [
-        { text: '    tags: ["C++", "DSA", "Dynamic Programming", "Graph Theory", "Algorithms"]', type: "str" },
-      ],
-      [
-        { text: "  }", type: "plain" },
-      ],
-      [
-        { text: "];", type: "kw" },
-      ],
-    ],
+    lines: [],
     rawString: `export interface ExperienceItem {
   period: string;
   role: string;

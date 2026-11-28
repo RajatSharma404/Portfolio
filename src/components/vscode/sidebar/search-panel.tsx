@@ -4,6 +4,7 @@ import React, { useState, useMemo } from "react";
 import { Search, ChevronDown, ChevronRight } from "lucide-react";
 import { useWorkspace, files, extIcon, extColor } from "@/context/workspace-context";
 import { rawCodeRegistry } from "@/content/code-raw-content";
+import { tokenizeCode } from "@/lib/code-tokenizer";
 import type { FileNode } from "@/types/vscode";
 
 type MatchResult = {
@@ -33,8 +34,12 @@ export function SearchPanel() {
       if (!rawData) return;
 
       const fileMatches: Array<{ lineNum: number; lineText: string }> = [];
+      const fileLines =
+        rawData.lines && rawData.lines.length > 0
+          ? rawData.lines
+          : tokenizeCode(rawData.rawString, rawData.language);
 
-      rawData.lines.forEach((lineTokens, lineIdx) => {
+      fileLines.forEach((lineTokens, lineIdx) => {
         const fullLine = lineTokens.map((t) => t.text).join("");
         if (fullLine.toLowerCase().includes(lowerQuery)) {
           fileMatches.push({

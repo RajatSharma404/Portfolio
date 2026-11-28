@@ -4,6 +4,7 @@ import React, { useRef, useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Bot, Send, X, Sparkles } from "lucide-react";
 import { useWorkspace } from "@/context/workspace-context";
+import { MagneticButton } from "@/components/ui/magnetic-button";
 
 export function CopilotChat() {
   const {
@@ -37,62 +38,50 @@ export function CopilotChat() {
   return (
     <>
       {/* Floating Trigger Button */}
-      <button
-        aria-label="Open Copilot assistant"
-        className="fixed bottom-12 right-6 sm:right-10 z-40 rounded-full border border-cyan-400/40 bg-[#1f2430] px-3.5 py-2 sm:px-4 sm:py-2 text-xs sm:text-sm text-white shadow-xl shadow-cyan-500/20 hover:border-cyan-400/70 hover:bg-[#253548] transition-all hover:scale-105 flex items-center gap-2"
-        onClick={() => setChatOpen((prev) => !prev)}
-      >
-        <motion.span
-          key={chatMessages.length}
-          initial={{ boxShadow: "0 0 0px #22d3ee00" }}
-          animate={
-            chatMessages.length > 1
-              ? {
-                  boxShadow: [
-                    "0 0 0px #22d3ee00",
-                    "0 0 20px #22d3ee80",
-                    "0 0 0px #22d3ee00",
-                  ],
-                }
-              : {}
-          }
-          transition={{ duration: 1.5, ease: "easeInOut" }}
-          className="absolute inset-0 rounded-full pointer-events-none"
-        />
-        <Sparkles size={14} className="text-cyan-300 animate-pulse" />
-        <span className="hidden sm:inline font-medium">
-          Ask Rajat&apos;s Copilot
-        </span>
-        <span className="sm:hidden font-medium">Copilot</span>
-      </button>
+      <div className="fixed bottom-9 right-4 sm:right-6 z-40">
+        <MagneticButton strength={0.2}>
+          <button
+            aria-label="Open Copilot assistant"
+            className="relative rounded-full border border-(--border) bg-(--bg-tabbar)/95 backdrop-blur-sm px-3 py-1.5 sm:px-3.5 sm:py-2 text-xs text-(--text-main) shadow-xl hover:border-(--accent)/60 hover:bg-(--bg-sidebar) transition-colors flex items-center gap-1.5"
+            onClick={() => setChatOpen((prev) => !prev)}
+          >
+            <Sparkles size={14} className="text-(--accent)" />
+            <span className="hidden sm:inline font-mono text-xs font-medium">
+              Ask Copilot
+            </span>
+            <span className="sm:hidden font-mono text-xs font-medium">Copilot</span>
+          </button>
+        </MagneticButton>
+      </div>
 
       {/* Slide-Up Chat Drawer */}
       <AnimatePresence>
         {chatOpen && (
           <motion.aside
+            data-lenis-prevent
             initial={{ opacity: 0, y: 20, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.95 }}
-            transition={{ duration: 0.2, ease: "easeOut" }}
-            className="fixed bottom-24 right-4 sm:right-8 z-50 flex h-105 w-[92vw] max-w-90 flex-col rounded-2xl border border-(--border) bg-[#11161f]/95 backdrop-blur-md shadow-2xl overflow-hidden"
+            transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+            className="fixed bottom-24 right-4 sm:right-8 z-50 flex h-105 w-[92vw] max-w-90 flex-col rounded-2xl border border-(--border) bg-(--bg-main)/95 backdrop-blur-md shadow-2xl overflow-hidden"
             role="dialog"
             aria-label="Copilot Assistant"
           >
             {/* Header */}
-            <div className="flex items-center justify-between border-b border-white/10 px-4 py-3 bg-[#161c28]">
+            <div className="flex items-center justify-between border-b border-(--border) px-4 py-3 bg-(--bg-sidebar)">
               <div className="flex items-center gap-2">
-                <Bot size={16} className="text-cyan-400" />
-                <span className="text-sm font-semibold text-white">
+                <Bot size={16} className="text-(--accent)" />
+                <span className="text-sm font-semibold text-(--text-main)">
                   Rajat&apos;s Copilot
                 </span>
-                <span className="text-[10px] rounded-full bg-cyan-400/10 border border-cyan-400/30 px-2 py-0.5 text-cyan-200">
+                <span className="text-[10px] rounded border border-(--accent)/35 bg-(--accent)/10 px-1.5 py-0.5 text-(--accent) font-mono">
                   AI
                 </span>
               </div>
               <button
                 aria-label="Close Copilot"
                 onClick={() => setChatOpen(false)}
-                className="p-1 rounded hover:bg-white/10 text-white/70 hover:text-white transition-colors"
+                className="p-1 rounded hover:bg-white/10 text-(--text-muted) hover:text-(--text-main) transition-colors"
               >
                 <X size={14} />
               </button>
@@ -110,8 +99,8 @@ export function CopilotChat() {
                   <div
                     className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 leading-5 ${
                       msg.role === "assistant"
-                        ? "bg-[#1d2331] text-[#e0e0e0] border border-white/5"
-                        : "bg-[#007acc] text-white font-medium"
+                        ? "bg-black/35 text-(--text-main) border border-(--border)"
+                        : "bg-(--accent) text-[#0e0e11] font-semibold"
                     }`}
                   >
                     {msg.text}
@@ -122,16 +111,16 @@ export function CopilotChat() {
               {/* Streaming / Typing Skeleton */}
               {chatLoading && (
                 <div className="flex justify-start">
-                  <div className="rounded-2xl p-3 bg-[#1d2331] space-y-2 border border-white/5 max-w-[85%] w-60">
+                  <div className="rounded-2xl p-3 bg-black/35 space-y-2 border border-(--border) max-w-[85%] w-60">
                     <motion.div
                       animate={{ opacity: [0.4, 1, 0.4] }}
                       transition={{ duration: 1.2, repeat: Infinity }}
-                      className="h-2.5 bg-cyan-400/20 rounded w-3/4"
+                      className="h-2.5 bg-(--accent)/25 rounded w-3/4"
                     />
                     <motion.div
                       animate={{ opacity: [0.4, 1, 0.4] }}
                       transition={{ duration: 1.2, repeat: Infinity, delay: 0.2 }}
-                      className="h-2.5 bg-cyan-400/20 rounded w-full"
+                      className="h-2.5 bg-(--accent)/25 rounded w-full"
                     />
                   </div>
                 </div>
@@ -142,7 +131,7 @@ export function CopilotChat() {
                 {quickPrompts.map((prompt) => (
                   <button
                     key={prompt}
-                    className="rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-[11px] text-cyan-200 hover:bg-cyan-500/10 hover:border-cyan-400/30 transition-colors"
+                    className="rounded-md border border-(--border) bg-black/25 px-2.5 py-1 text-[11px] text-(--text-main) hover:border-(--accent)/50 hover:text-(--accent) transition-colors"
                     onClick={() => askCopilot(prompt)}
                   >
                     {prompt}
@@ -154,7 +143,7 @@ export function CopilotChat() {
 
             {/* Input Form */}
             <form
-              className="flex gap-2 border-t border-white/10 p-3 bg-[#0d1117]"
+              className="flex gap-2 border-t border-(--border) p-3 bg-(--bg-sidebar)"
               onSubmit={(e) => {
                 e.preventDefault();
                 if (userMessageCount < maxMessages && chatInput.trim()) {
@@ -166,7 +155,7 @@ export function CopilotChat() {
             >
               <input
                 aria-label="Copilot question"
-                className="flex-1 rounded-lg border border-white/15 bg-black/40 px-3 py-2 text-xs text-white placeholder:text-white/40 outline-none focus:border-cyan-400/60 disabled:opacity-50"
+                className="flex-1 rounded-lg border border-(--border) bg-black/35 px-3 py-2 text-xs text-(--text-main) placeholder:text-(--text-muted) outline-none focus:border-(--accent) disabled:opacity-50"
                 placeholder={
                   userMessageCount >= maxMessages
                     ? "Question limit reached"
@@ -183,7 +172,7 @@ export function CopilotChat() {
                   chatLoading ||
                   !chatInput.trim()
                 }
-                className="rounded-lg bg-[#007acc] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#0062a3] disabled:opacity-50 transition-colors flex items-center justify-center"
+                className="rounded-lg bg-(--accent) px-3.5 py-2 text-xs font-semibold text-[#0e0e11] hover:brightness-105 disabled:opacity-50 transition-all flex items-center justify-center"
               >
                 <Send size={13} />
               </button>

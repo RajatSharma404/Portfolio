@@ -24,8 +24,8 @@ export function SocialPreview({
         position: "relative",
         overflow: "hidden",
         background:
-          "radial-gradient(circle at top left, rgba(99,102,241,0.35), transparent 30%), radial-gradient(circle at top right, rgba(34,211,238,0.24), transparent 34%), linear-gradient(135deg, #0b1018 0%, #111827 52%, #050816 100%)",
-        color: "#eef2ff",
+          "radial-gradient(circle at top left, rgba(229,169,60,0.16), transparent 34%), linear-gradient(135deg, #101012 0%, #161619 55%, #0c0c0e 100%)",
+        color: "#ededeb",
         padding: 56,
         fontFamily: "Inter, Arial, sans-serif",
       }}
@@ -35,74 +35,60 @@ export function SocialPreview({
           position: "absolute",
           inset: 0,
           backgroundImage:
-            "linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px)",
-          backgroundSize: "56px 56px",
+            "linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px)",
+          backgroundSize: "48px 48px",
           maskImage:
-            "linear-gradient(to bottom right, rgba(0,0,0,0.65), transparent 80%)",
-          opacity: 0.55,
-        }}
-      />
-      <div
-        style={{
-          position: "absolute",
-          right: 80,
-          top: 72,
-          width: 220,
-          height: 220,
-          borderRadius: 999,
-          background: accent,
-          filter: "blur(18px)",
-          opacity: 0.22,
+            "linear-gradient(to bottom right, rgba(0,0,0,0.6), transparent 80%)",
+          opacity: 0.45,
         }}
       />
       <div
         style={{
           position: "relative",
-          zIndex: 1,
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
           width: "100%",
           height: "100%",
-          border: "1px solid rgba(255,255,255,0.12)",
-          borderRadius: 36,
+          border: "1px solid rgba(255,255,255,0.1)",
+          borderRadius: 24,
           padding: 40,
           background:
-            "linear-gradient(180deg, rgba(17,24,39,0.88), rgba(9,14,23,0.92))",
-          boxShadow: "0 28px 80px rgba(0, 0, 0, 0.45)",
+            "linear-gradient(180deg, rgba(22,22,25,0.92), rgba(14,14,16,0.96))",
+          boxShadow: "0 28px 80px rgba(0, 0, 0, 0.55)",
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
           <div
             style={{
-              width: 16,
-              height: 16,
+              width: 14,
+              height: 14,
               borderRadius: 999,
               background: accent,
-              boxShadow: `0 0 0 8px ${glow}`,
+              boxShadow: `0 0 0 6px ${glow}`,
             }}
           />
           <span
             style={{
-              fontSize: 24,
-              letterSpacing: "0.24em",
+              fontSize: 22,
+              letterSpacing: "0.2em",
               textTransform: "uppercase",
-              color: "rgba(226,232,240,0.74)",
+              color: "rgba(237,237,235,0.7)",
             }}
           >
-            Portfolio Preview
+            VS Code Portfolio OS
           </span>
         </div>
 
         <div
-          style={{ maxWidth: 880, display: "flex", flexDirection: "column" }}
+          style={{ maxWidth: 920, display: "flex", flexDirection: "column" }}
         >
           <div
             style={{
-              fontSize: 82,
+              fontSize: 80,
               lineHeight: 1,
               fontWeight: 700,
-              letterSpacing: "-0.05em",
+              letterSpacing: "-0.04em",
             }}
           >
             {title}
@@ -110,9 +96,9 @@ export function SocialPreview({
           <div
             style={{
               marginTop: 18,
-              fontSize: 34,
+              fontSize: 32,
               lineHeight: 1.15,
-              color: "#93c5fd",
+              color: accent,
               maxWidth: 860,
             }}
           >
@@ -120,11 +106,11 @@ export function SocialPreview({
           </div>
           <div
             style={{
-              marginTop: 24,
-              fontSize: 26,
-              lineHeight: 1.35,
-              color: "rgba(226,232,240,0.82)",
-              maxWidth: 920,
+              marginTop: 22,
+              fontSize: 25,
+              lineHeight: 1.38,
+              color: "rgba(237,237,235,0.78)",
+              maxWidth: 940,
             }}
           >
             {detail}
@@ -137,21 +123,21 @@ export function SocialPreview({
             justifyContent: "space-between",
             alignItems: "center",
             gap: 24,
-            fontSize: 22,
-            color: "rgba(226,232,240,0.72)",
+            fontSize: 20,
+            color: "rgba(237,237,235,0.68)",
           }}
         >
           <span>{footer}</span>
           <span
             style={{
-              padding: "12px 18px",
+              padding: "10px 18px",
               borderRadius: 999,
               border: "1px solid rgba(255,255,255,0.14)",
-              background: "rgba(255,255,255,0.06)",
-              color: "#f8fafc",
+              background: "rgba(255,255,255,0.05)",
+              color: "#ededeb",
             }}
           >
-            Next.js · React · TypeScript
+            Python · AI Systems · TypeScript
           </span>
         </div>
       </div>

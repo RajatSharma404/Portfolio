@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, Award, Flame, Layers, Sparkles, Terminal } from "lucide-react";
 import { useWorkspace } from "@/context/workspace-context";
+import { ScrollReveal } from "@/components/ui/scroll-reveal";
 
 export function LeetCodePulse() {
   const reduceMotion = useReducedMotion();
@@ -15,9 +16,7 @@ export function LeetCodePulse() {
     easy: 85,
     medium: 65,
     hard: 10,
-    totalQuestions: 3100,
     streak: "100+ Days",
-    rating: "Consistent Grind",
     language: "C++ (Primary)",
     handle: "RajatSharma404",
     profileUrl: "https://leetcode.com/u/RajatSharma404/",
@@ -28,42 +27,36 @@ export function LeetCodePulse() {
       name: "Arrays & Sliding Window",
       solved: 48,
       total: 50,
-      color: "from-cyan-500 to-blue-500",
-      description: "Two pointers, prefix sums, kadane's, and variable windows",
+      description: "Two pointers, prefix sums, Kadane's, and variable windows",
     },
     {
       name: "Dynamic Programming",
       solved: 36,
       total: 40,
-      color: "from-purple-500 to-indigo-500",
       description: "0/1 Knapsack, LCS, LIS, grid DP, and bitmask state compression",
     },
     {
       name: "Trees & Binary Search",
       solved: 30,
       total: 35,
-      color: "from-emerald-500 to-teal-500",
       description: "BST, segment trees, tries, and lowest common ancestor",
     },
     {
       name: "Graphs & Disjoint Sets",
       solved: 22,
       total: 25,
-      color: "from-amber-500 to-orange-500",
       description: "Dijkstra, topological sort, BFS/DFS, and union-find",
     },
     {
       name: "Heaps & Monotonic Stack",
       solved: 14,
       total: 16,
-      color: "from-rose-500 to-pink-500",
-      description: "Next greater element, priority queues, and sliding window maximum",
+      description: "Next greater element, priority queues, and sliding window max",
     },
     {
       name: "Backtracking & Greedy",
       solved: 10,
       total: 12,
-      color: "from-fuchsia-500 to-pink-500",
       description: "N-queens, subset partitioning, and interval scheduling",
     },
   ];
@@ -86,242 +79,268 @@ export function LeetCodePulse() {
   const hardDashoffset = hardCircumference * (1 - Math.min(1, stats.hard / 20));
 
   return (
-    <section className="section-card panel-sheen rounded-4xl p-5 md:p-7 select-none">
-      {/* Header */}
-      <div className="flex flex-wrap items-end justify-between gap-3 border-b border-white/10 pb-5">
-        <div>
-          <div className="flex items-center gap-2">
-            <span className="flex items-center gap-1 rounded-full border border-amber-400/30 bg-amber-400/10 px-2.5 py-0.5 text-[11px] font-mono text-amber-200">
-              <Flame size={12} className="text-amber-400 fill-amber-400" />
-              <span>DSA Mastery Pulse</span>
-            </span>
-            <span className="rounded-full border border-cyan-400/30 bg-cyan-400/10 px-2.5 py-0.5 text-[11px] font-mono text-cyan-200">
-              {stats.language}
-            </span>
+    <ScrollReveal>
+      <section className="section-card panel-sheen rounded-2xl p-5 md:p-7 select-none">
+        {/* Header */}
+        <div className="flex flex-wrap items-end justify-between gap-3 border-b border-(--border) pb-5">
+          <div>
+            <div className="flex items-center gap-2">
+              <span className="flex items-center gap-1 rounded-md border border-(--accent)/35 bg-(--accent)/10 px-2.5 py-0.5 text-[11px] font-mono text-(--accent)">
+                <Flame size={12} />
+                <span>DSA Mastery Pulse</span>
+              </span>
+              <span className="rounded-md border border-(--border) bg-black/30 px-2.5 py-0.5 text-[11px] font-mono text-(--text-main)">
+                {stats.language}
+              </span>
+            </div>
+            <h3 className="display-font mt-2.5 text-3xl text-(--text-main) md:text-4xl font-bold">
+              160+ Questions Solved
+            </h3>
+            <p className="mt-1 max-w-2xl text-xs md:text-sm text-(--text-muted) leading-relaxed">
+              Consistent algorithmic problem solving with foundations in Data Structures, Graph algorithms, and Dynamic Programming.
+            </p>
           </div>
-          <h3 className="display-font mt-2 text-3xl text-white md:text-4xl font-bold">
-            160+ Questions Solved
-          </h3>
-          <p className="mt-1 max-w-2xl text-xs md:text-sm text-(--text-muted) leading-relaxed">
-            Consistent algorithmic problem solving with strong foundations in Data
-            Structures, Graph algorithms, and Dynamic Programming.
-          </p>
+
+          <a
+            href={stats.profileUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="flex items-center gap-1.5 rounded-lg border border-(--border) bg-black/30 px-3.5 py-2 text-xs font-mono font-semibold text-(--text-main) hover:border-(--accent)/50 hover:text-(--accent) transition-colors"
+          >
+            <span>@{stats.handle}</span>
+            <ArrowUpRight size={13} />
+          </a>
         </div>
 
-        <a
-          href={stats.profileUrl}
-          target="_blank"
-          rel="noreferrer"
-          className="flex items-center gap-1.5 rounded-xl border border-white/20 bg-white/5 px-3.5 py-2 text-xs font-semibold text-white hover:bg-white/10 hover:border-amber-400/50 hover:text-amber-200 transition-all shadow-xs"
-        >
-          <span>@{stats.handle}</span>
-          <ArrowUpRight size={13} />
-        </a>
-      </div>
+        {/* Main Grid: Difficulty Donut + Topic Clusters */}
+        <div className="mt-6 grid gap-6 lg:grid-cols-[1fr_1.3fr]">
+          {/* Left: Concentric Difficulty Rings & Stats */}
+          <div className="rounded-2xl border border-(--border) bg-black/25 p-5 flex flex-col items-center justify-between">
+            <div className="relative flex items-center justify-center my-2">
+              <svg
+                width={size}
+                height={size}
+                className="rotate-[-90deg] overflow-visible"
+              >
+                {/* Easy Track & Fill */}
+                <circle
+                  cx={center}
+                  cy={center}
+                  r={easyRadius}
+                  fill="transparent"
+                  stroke="rgba(34, 197, 94, 0.14)"
+                  strokeWidth={strokeWidth}
+                />
+                <motion.circle
+                  cx={center}
+                  cy={center}
+                  r={easyRadius}
+                  fill="transparent"
+                  stroke="#22c55e"
+                  strokeWidth={strokeWidth}
+                  strokeDasharray={easyCircumference}
+                  initial={
+                    reduceMotion
+                      ? { strokeDashoffset: easyDashoffset }
+                      : { strokeDashoffset: easyCircumference }
+                  }
+                  animate={{ strokeDashoffset: easyDashoffset }}
+                  transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+                  strokeLinecap="round"
+                />
 
-      {/* Main Grid: Difficulty Donut + Topic Clusters */}
-      <div className="mt-6 grid gap-6 lg:grid-cols-[1fr_1.3fr]">
-        {/* Left: Concentric Difficulty Rings & Stats */}
-        <div className="rounded-3xl border border-white/10 bg-black/25 p-5 flex flex-col items-center justify-between">
-          <div className="relative flex items-center justify-center my-2">
-            <svg
-              width={size}
-              height={size}
-              className="rotate-[-90deg] overflow-visible"
-            >
-              {/* Easy Track & Fill */}
-              <circle
-                cx={center}
-                cy={center}
-                r={easyRadius}
-                fill="transparent"
-                stroke="rgba(34, 197, 94, 0.15)"
-                strokeWidth={strokeWidth}
-              />
-              <circle
-                cx={center}
-                cy={center}
-                r={easyRadius}
-                fill="transparent"
-                stroke="#22c55e"
-                strokeWidth={strokeWidth}
-                strokeDasharray={easyCircumference}
-                strokeDashoffset={easyDashoffset}
-                strokeLinecap="round"
-              />
+                {/* Medium Track & Fill */}
+                <circle
+                  cx={center}
+                  cy={center}
+                  r={medRadius}
+                  fill="transparent"
+                  stroke="rgba(229, 169, 60, 0.16)"
+                  strokeWidth={strokeWidth}
+                />
+                <motion.circle
+                  cx={center}
+                  cy={center}
+                  r={medRadius}
+                  fill="transparent"
+                  stroke="#e5a93c"
+                  strokeWidth={strokeWidth}
+                  strokeDasharray={medCircumference}
+                  initial={
+                    reduceMotion
+                      ? { strokeDashoffset: medDashoffset }
+                      : { strokeDashoffset: medCircumference }
+                  }
+                  animate={{ strokeDashoffset: medDashoffset }}
+                  transition={{ duration: 1.0, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+                  strokeLinecap="round"
+                />
 
-              {/* Medium Track & Fill */}
-              <circle
-                cx={center}
-                cy={center}
-                r={medRadius}
-                fill="transparent"
-                stroke="rgba(245, 158, 11, 0.15)"
-                strokeWidth={strokeWidth}
-              />
-              <circle
-                cx={center}
-                cy={center}
-                r={medRadius}
-                fill="transparent"
-                stroke="#f59e0b"
-                strokeWidth={strokeWidth}
-                strokeDasharray={medCircumference}
-                strokeDashoffset={medDashoffset}
-                strokeLinecap="round"
-              />
+                {/* Hard Track & Fill */}
+                <circle
+                  cx={center}
+                  cy={center}
+                  r={hardRadius}
+                  fill="transparent"
+                  stroke="rgba(239, 68, 68, 0.16)"
+                  strokeWidth={strokeWidth}
+                />
+                <motion.circle
+                  cx={center}
+                  cy={center}
+                  r={hardRadius}
+                  fill="transparent"
+                  stroke="#ef4444"
+                  strokeWidth={strokeWidth}
+                  strokeDasharray={hardCircumference}
+                  initial={
+                    reduceMotion
+                      ? { strokeDashoffset: hardDashoffset }
+                      : { strokeDashoffset: hardCircumference }
+                  }
+                  animate={{ strokeDashoffset: hardDashoffset }}
+                  transition={{ duration: 1.1, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                  strokeLinecap="round"
+                />
+              </svg>
 
-              {/* Hard Track & Fill */}
-              <circle
-                cx={center}
-                cy={center}
-                r={hardRadius}
-                fill="transparent"
-                stroke="rgba(239, 68, 68, 0.15)"
-                strokeWidth={strokeWidth}
-              />
-              <circle
-                cx={center}
-                cy={center}
-                r={hardRadius}
-                fill="transparent"
-                stroke="#ef4444"
-                strokeWidth={strokeWidth}
-                strokeDasharray={hardCircumference}
-                strokeDashoffset={hardDashoffset}
-                strokeLinecap="round"
-              />
-            </svg>
+              {/* Inner Center Label */}
+              <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
+                <p className="text-[10px] uppercase font-bold tracking-widest text-(--text-muted) font-mono">
+                  TOTAL SOLVED
+                </p>
+                <p className="display-font text-3xl font-extrabold text-(--text-main) tabular-nums">
+                  160+
+                </p>
+                <p className="text-[10px] text-emerald-400 font-mono font-semibold">
+                  Consistent Grind
+                </p>
+              </div>
+            </div>
 
-            {/* Inner Center Label */}
-            <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-              <p className="text-[10px] uppercase font-bold tracking-widest text-[#8f8f8f] font-mono">
-                TOTAL SOLVED
-              </p>
-              <p className="display-font text-3xl font-extrabold text-white">
-                160+
-              </p>
-              <p className="text-[10px] text-emerald-400 font-mono font-semibold">
-                ★ Consistent Grind
-              </p>
+            {/* Difficulty Metrics Pills */}
+            <div className="grid grid-cols-3 gap-2 w-full mt-4">
+              <div className="rounded-xl border border-emerald-500/20 bg-emerald-500/8 p-2.5 text-center">
+                <p className="text-[10px] uppercase tracking-wider text-emerald-300 font-bold font-mono">
+                  Easy
+                </p>
+                <p className="text-lg font-bold text-(--text-main) mt-0.5 tabular-nums">
+                  {stats.easy}
+                </p>
+                <span className="text-[10px] text-(--text-muted) font-mono">Solved</span>
+              </div>
+
+              <div className="rounded-xl border border-(--accent)/25 bg-(--accent)/10 p-2.5 text-center">
+                <p className="text-[10px] uppercase tracking-wider text-(--accent) font-bold font-mono">
+                  Medium
+                </p>
+                <p className="text-lg font-bold text-(--text-main) mt-0.5 tabular-nums">
+                  {stats.medium}
+                </p>
+                <span className="text-[10px] text-(--text-muted) font-mono">Solved</span>
+              </div>
+
+              <div className="rounded-xl border border-rose-500/20 bg-rose-500/8 p-2.5 text-center">
+                <p className="text-[10px] uppercase tracking-wider text-rose-300 font-bold font-mono">
+                  Hard
+                </p>
+                <p className="text-lg font-bold text-(--text-main) mt-0.5 tabular-nums">
+                  {stats.hard}+
+                </p>
+                <span className="text-[10px] text-(--text-muted) font-mono">Solved</span>
+              </div>
+            </div>
+
+            {/* Badges Footer */}
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-2 w-full pt-3 border-t border-(--border) text-[11px] text-(--text-muted) font-mono">
+              <span className="flex items-center gap-1">
+                <Award size={13} className="text-(--accent)" />
+                <span>{stats.streak} Streak</span>
+              </span>
+              <span className="flex items-center gap-1">
+                <Sparkles size={13} className="text-emerald-400" />
+                <span>FSRS Spaced Recall</span>
+              </span>
             </div>
           </div>
 
-          {/* Difficulty Metrics Pills */}
-          <div className="grid grid-cols-3 gap-2 w-full mt-4">
-            <div className="rounded-2xl border border-emerald-500/20 bg-emerald-500/10 p-2.5 text-center">
-              <p className="text-[10px] uppercase tracking-wider text-emerald-300 font-bold font-mono">
-                Easy
-              </p>
-              <p className="text-lg font-bold text-white mt-0.5">
-                {stats.easy}
-              </p>
-              <span className="text-[10px] text-white/50 font-mono">Solved</span>
+          {/* Right: Algorithmic Topic Clusters */}
+          <div className="rounded-2xl border border-(--border) bg-black/25 p-5 space-y-3">
+            <div className="flex items-center justify-between">
+              <h4 className="font-semibold text-sm text-(--text-main) flex items-center gap-1.5">
+                <Layers size={14} className="text-(--accent)" />
+                <span>Topic Mastery &amp; Pattern Breakdown</span>
+              </h4>
+              <span className="text-[10px] font-mono text-(--text-muted)">
+                6 Major Patterns
+              </span>
             </div>
 
-            <div className="rounded-2xl border border-amber-500/20 bg-amber-500/10 p-2.5 text-center">
-              <p className="text-[10px] uppercase tracking-wider text-amber-300 font-bold font-mono">
-                Medium
-              </p>
-              <p className="text-lg font-bold text-white mt-0.5">
-                {stats.medium}
-              </p>
-              <span className="text-[10px] text-white/50 font-mono">Solved</span>
-            </div>
+            <div className="space-y-2.5 pt-1">
+              {topics.map((topic, idx) => {
+                const percentage = Math.round((topic.solved / topic.total) * 100);
+                const isHovered = activeCategory === topic.name;
 
-            <div className="rounded-2xl border border-rose-500/20 bg-rose-500/10 p-2.5 text-center">
-              <p className="text-[10px] uppercase tracking-wider text-rose-300 font-bold font-mono">
-                Hard
-              </p>
-              <p className="text-lg font-bold text-white mt-0.5">
-                {stats.hard}+
-              </p>
-              <span className="text-[10px] text-white/50 font-mono">Solved</span>
-            </div>
-          </div>
+                return (
+                  <div
+                    key={topic.name}
+                    onMouseEnter={() => setActiveCategory(topic.name)}
+                    onMouseLeave={() => setActiveCategory(null)}
+                    className={`rounded-xl border p-3 transition-colors ${
+                      isHovered
+                        ? "border-(--accent)/50 bg-white/6"
+                        : "border-(--border) bg-black/25 hover:bg-white/4"
+                    }`}
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-medium text-xs text-(--text-main)">
+                        {topic.name}
+                      </span>
+                      <span className="text-[11px] font-mono text-(--accent) tabular-nums">
+                        {topic.solved}+ ({percentage}%)
+                      </span>
+                    </div>
 
-          {/* Badges Footer */}
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-2 w-full pt-3 border-t border-white/5 text-[11px] text-white/70 font-mono">
-            <span className="flex items-center gap-1">
-              <Award size={13} className="text-amber-400" />
-              <span>100-Day Streak</span>
-            </span>
-            <span className="flex items-center gap-1">
-              <Sparkles size={13} className="text-cyan-400" />
-              <span>Daily Active</span>
-            </span>
-          </div>
-        </div>
+                    <p className="text-[11px] text-(--text-muted) mt-1 font-sans line-clamp-1">
+                      {topic.description}
+                    </p>
 
-        {/* Right: Algorithmic Topic Clusters */}
-        <div className="rounded-3xl border border-white/10 bg-black/25 p-5 space-y-3">
-          <div className="flex items-center justify-between">
-            <h4 className="font-semibold text-sm text-white flex items-center gap-1.5">
-              <Layers size={14} className="text-cyan-400" />
-              <span>Topic Mastery & Pattern Breakdown</span>
-            </h4>
-            <span className="text-[10px] font-mono text-(--text-muted)">
-              6 Major Patterns
-            </span>
-          </div>
-
-          <div className="space-y-2.5 pt-1">
-            {topics.map((topic) => {
-              const percentage = Math.round((topic.solved / topic.total) * 100);
-              const isHovered = activeCategory === topic.name;
-
-              return (
-                <motion.div
-                  key={topic.name}
-                  onMouseEnter={() => setActiveCategory(topic.name)}
-                  onMouseLeave={() => setActiveCategory(null)}
-                  whileHover={reduceMotion ? undefined : { scale: 1.01 }}
-                  className={`rounded-2xl border p-3 transition-all cursor-pointer ${
-                    isHovered
-                      ? "border-white/30 bg-white/10 shadow-lg"
-                      : "border-white/5 bg-white/2 hover:bg-white/5"
-                  }`}
-                >
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-medium text-xs text-white">
-                      {topic.name}
-                    </span>
-                    <span className="text-[11px] font-mono text-cyan-200">
-                      {topic.solved}+ Solved ({percentage}%)
-                    </span>
+                    {/* Animated Progress Bar */}
+                    <div className="mt-2.5 h-1.5 w-full rounded-full bg-white/10 overflow-hidden">
+                      <motion.div
+                        className="h-full w-full rounded-full bg-(--accent)"
+                        initial={reduceMotion ? { scaleX: percentage / 100 } : { scaleX: 0 }}
+                        animate={{ scaleX: percentage / 100 }}
+                        transition={{
+                          duration: 0.7,
+                          delay: idx * 0.05,
+                          ease: [0.22, 1, 0.36, 1],
+                        }}
+                        style={{ transformOrigin: "left" }}
+                      />
+                    </div>
                   </div>
+                );
+              })}
+            </div>
 
-                  <p className="text-[11px] text-white/50 mt-1 font-sans line-clamp-1">
-                    {topic.description}
-                  </p>
-
-                  {/* Progress Bar */}
-                  <div className="mt-2.5 h-1.5 w-full rounded-full bg-white/10 overflow-hidden">
-                    <div
-                      className={`h-full rounded-full bg-linear-to-r ${topic.color}`}
-                      style={{ width: `${percentage}%` }}
-                    />
-                  </div>
-                </motion.div>
-              );
-            })}
-          </div>
-
-          {/* Quick CTA to DSA Tracker project */}
-          <div className="pt-2 border-t border-white/5 flex items-center justify-between">
-            <span className="text-[11px] text-(--text-muted)">
-              Built a custom tracking dashboard
-            </span>
-            <button
-              onClick={() => openFile("projects")}
-              className="flex items-center gap-1 rounded-lg border border-cyan-400/30 bg-cyan-400/10 px-2.5 py-1 text-[11px] font-medium text-cyan-100 hover:bg-cyan-400/20 transition-colors font-mono"
-            >
-              <Terminal size={11} />
-              <span>DSA Tracker Project</span>
-            </button>
+            {/* Quick CTA to DSA Tracker project */}
+            <div className="pt-2 border-t border-(--border) flex items-center justify-between">
+              <span className="text-[11px] text-(--text-muted)">
+                Built dsa-ready.vercel.app (460+ problems)
+              </span>
+              <button
+                type="button"
+                onClick={() => openFile("projects")}
+                className="flex items-center gap-1 rounded-lg border border-(--border) bg-black/30 px-2.5 py-1 text-[11px] font-medium text-(--text-main) hover:border-(--accent)/50 hover:text-(--accent) transition-colors font-mono"
+              >
+                <Terminal size={11} />
+                <span>DSA Tracker Pro</span>
+              </button>
+            </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </ScrollReveal>
   );
 }

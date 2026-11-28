@@ -89,10 +89,10 @@ export function TabBar() {
         {/* Preview Mode Button */}
         <button
           onClick={() => setViewMode("preview")}
-          className={`flex items-center gap-1.5 rounded px-2 py-1 text-[11px] font-medium transition-all ${
+          className={`flex items-center gap-1.5 rounded px-2 py-1 text-[11px] transition-all ${
             viewMode === "preview"
-              ? "bg-(--accent) text-white shadow-xs"
-              : "text-white/60 hover:text-white hover:bg-white/10"
+              ? "bg-(--accent) text-[#0e0e11] font-semibold shadow-xs"
+              : "text-white/60 hover:text-white hover:bg-white/10 font-medium"
           }`}
           title="Preview Mode (Interactive UI)"
         >
@@ -103,10 +103,10 @@ export function TabBar() {
         {/* Code Mode Button */}
         <button
           onClick={() => setViewMode("code")}
-          className={`flex items-center gap-1.5 rounded px-2 py-1 text-[11px] font-medium transition-all ${
+          className={`flex items-center gap-1.5 rounded px-2 py-1 text-[11px] transition-all ${
             viewMode === "code"
-              ? "bg-(--accent) text-white shadow-xs"
-              : "text-white/60 hover:text-white hover:bg-white/10"
+              ? "bg-(--accent) text-[#0e0e11] font-semibold shadow-xs"
+              : "text-white/60 hover:text-white hover:bg-white/10 font-medium"
           }`}
           title="Code Mode (Source Syntax View)"
         >
@@ -117,10 +117,10 @@ export function TabBar() {
         {/* Split View Button */}
         <button
           onClick={() => setViewMode("split")}
-          className={`hidden md:flex items-center gap-1.5 rounded px-2 py-1 text-[11px] font-medium transition-all ${
+          className={`hidden md:flex items-center gap-1.5 rounded px-2 py-1 text-[11px] transition-all ${
             viewMode === "split"
-              ? "bg-(--accent) text-white shadow-xs"
-              : "text-white/60 hover:text-white hover:bg-white/10"
+              ? "bg-(--accent) text-[#0e0e11] font-semibold shadow-xs"
+              : "text-white/60 hover:text-white hover:bg-white/10 font-medium"
           }`}
           title="Split View (Code + Preview Side-by-Side)"
         >

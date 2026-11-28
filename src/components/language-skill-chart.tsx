@@ -247,27 +247,26 @@ export function LanguageSkillChart({
   const selectedColor = selectedSlice?.color ?? colorPalette[0];
 
   return (
-    <section className="section-card panel-sheen rounded-4xl p-5 md:p-6">
+    <section className="section-card panel-sheen rounded-2xl p-5 md:p-6">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <p className="text-xs uppercase tracking-[0.3em] text-[#8f8f8f]">
+          <p className="text-[10px] uppercase tracking-[0.28em] text-(--accent) font-mono">
             GitHub language map
           </p>
-          <h3 className="display-font text-3xl text-white md:text-4xl">
+          <h3 className="display-font mt-1 text-3xl text-(--text-main) md:text-4xl">
             Skills by project language
           </h3>
           <p className="mt-2 max-w-3xl text-sm text-(--text-muted)">
-            Cleaner view of language usage across your repositories. Click a
-            slice to focus details for that language.
+            Live distribution across repositories. Click any slice to inspect language share.
           </p>
         </div>
-        <span className="rounded-full border border-cyan-400/35 bg-cyan-400/10 px-3 py-1 text-xs text-cyan-100">
+        <span className="rounded-md border border-(--border) bg-black/30 px-3 py-1 text-xs text-(--text-main) font-mono">
           {loading ? "loading repos" : `${repos.length} projects analyzed`}
         </span>
       </div>
 
       <div className="mt-5 grid gap-5 xl:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]">
-        <div className="rounded-3xl border border-white/10 bg-[radial-gradient(circle_at_30%_20%,rgba(56,189,248,0.12),rgba(0,0,0,0))] p-4">
+        <div className="rounded-2xl border border-(--border) bg-black/25 p-4">
           {loading ? (
             <div className="flex min-h-85 items-center justify-center rounded-3xl border border-dashed border-white/10 text-sm text-(--text-muted)">
               Pulling GitHub language data...

@@ -16,6 +16,7 @@ export interface TerminalExecutionResult {
   toggleMatrix?: boolean;
   openDino?: boolean;
   openFileId?: string;
+  triggerBoot?: boolean;
 }
 
 const VALID_THEMES: ThemeName[] = [
@@ -66,6 +67,7 @@ export function executeTerminalCommand(
         "  ls / cd / cat - File system navigation",
         "  contact       - Developer reach-out links",
         "  play          - Launch dino runner easter egg",
+        "  boot / reboot - Replay IDE boot initialization",
         "  clear         - Clear terminal buffer",
       ],
     };
@@ -76,16 +78,16 @@ export function executeTerminalCommand(
       lines: [
         "        /\\          rajat@portfolio",
         "       /  \\         ---------------",
-        "      / /\\ \\        Role: Co-Founder @ Pradite | Full-Stack Systems Engineer",
+        "      / /\\ \\        Role: Co-Founder @ Pradite | Python & AI Systems Engineer",
         "     / /  \\ \\       OS: Next.js 16.2.3 (Turbopack App Router)",
         "    / / /\\ \\ \\      Host: Vercel Cloud Serverless (Edge Runtime)",
         "   / / /  \\ \\ \\     Shell: zsh 5.9 (x86_64-portfolio)",
-        "  /_/ /    \\ \\_\\    Editor: VS Code Web IDE v1.98.0",
-        "    \\ \\    / /      Languages: C++, TypeScript, Python, JavaScript, SQL",
-        "     \\ \\  / /       LeetCode & GitHub: 160+ Solved",
-        "      \\ \\/ /        Ventures: Pradite (https://pradite.com)",
+        "  /_/ /    \\ \\_\\    Editor: VS Code Web IDE v2.1.0",
+        "    \\ \\    / /      Languages: Python, TypeScript, C++, JavaScript, SQL, Go",
+        "     \\ \\  / /       AI Stack: GraphRAG (Neo4j), SQLite FTS5, Ollama, FastAPI",
+        "      \\ \\/ /        DSA & Repos: 160+ Solved · 460+ Tracker Problems · Pradite",
         `       \\  /         Theme: ${ctx.activeThemeLabel}`,
-        "        \\/          Memory: 4096MB / 8192MB Allocated",
+        "        \\/          Ragas Benchmark: 0.931 Composite Score",
       ],
     };
   }
@@ -161,13 +163,13 @@ export function executeTerminalCommand(
     return {
       lines: [
         "Flagship Projects & Ventures:",
-        "  1. Pradite (Venture)      - Privacy-first AI developer tools (pradite.com)",
-        "  2. Ghost AI (Live)        - Sub-3s real-time AI architecture design platform",
-        "  3. NotebookLM-lite (AI)   - Local-first research notebook with SQLite FTS5 RAG",
-        "  4. DSA Tracker Mastery    - Spaced-repetition problem solver (17+ stars)",
-        "  5. ChessEval (AI/WASM)    - Stockfish 17 WebAssembly chess evaluator",
-        "  6. FitFlow (Fitness)      - Evidence-based RPG workout and progression system",
-        "  7. Interactive Portfolio  - VS Code developer OS in Next.js 16 & React 19",
+        "  1. Pradite (Venture)      - Privacy-first BYOK AI IDE & encryption (pradite.com)",
+        "  2. Hybrid GraphRAG Engine - Python + Neo4j + Louvain + Ollama (0.931 Ragas)",
+        "  3. NotebookLM-lite (AI)   - Local RAG with SQLite FTS5 (<10ms) + FlashRank + TTS",
+        "  4. Ghost AI (Live)        - Sub-3s real-time collaborative DAG architecture canvas",
+        "  5. DSA Tracker Pro (17★)  - SM-2/FSRS interview workbench (dsa-ready.vercel.app)",
+        "  6. Local Agentic AI       - Offline Python ReAct tool-calling agent (Ollama/FastAPI)",
+        "  7. ChessEval (WASM)       - Stockfish 17 multi-threaded WebAssembly engine",
       ],
     };
   }
@@ -346,6 +348,13 @@ export function executeTerminalCommand(
       lines: [
         "🕹️ Launching Dino Runner in bottom panel... Press [Space] or [ArrowUp] to jump!",
       ],
+    };
+  }
+
+  if (lower === "boot" || lower === "reboot") {
+    return {
+      triggerBoot: true,
+      lines: ["Re-initializing workspace boot sequence..."],
     };
   }
 
